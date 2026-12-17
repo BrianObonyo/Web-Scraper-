@@ -1,48 +1,51 @@
 # Web-Scraper-
 
-### A Python-powered web scraping toolkit using Playwright and Selenium for browser automation, dynamic content extraction, and structured data collection.
+### A Python-powered web scraping toolkit built with Playwright and Selenium for browser automation, dynamic content extraction, and structured data collection.
 
-\<p align="left">   \<img src="[https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python\&logoColor=white)" alt="Python"/>   \<img src="[https://img.shields.io/badge/Playwright-Browser%20Automation-2EAD33?logo=playwright&logoColor=white](https://img.shields.io/badge/Playwright-Browser%20Automation-2EAD33?logo=playwright\&logoColor=white)" alt="Playwright"/>   \<img src="[https://img.shields.io/badge/Selenium-WebDriver-43B02A?logo=selenium&logoColor=white](https://img.shields.io/badge/Selenium-WebDriver-43B02A?logo=selenium\&logoColor=white)" alt="Selenium"/>   \<img src="[https://img.shields.io/badge/Status-In%20Development-orange](https://img.shields.io/badge/Status-In%20Development-orange)" alt="Development"/> \</p>
+![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
+![Playwright](https://img.shields.io/badge/Playwright-Browser_Automation-2EAD33?logo=playwright&logoColor=white)
+![Selenium](https://img.shields.io/badge/Selenium-WebDriver-43B02A?logo=selenium&logoColor=white)
+![Status](https://img.shields.io/badge/Status-In_Development-orange)
 
 ---
 
 ## Overview
 
-**Web-Scraper-** is a Python-based web scraping project designed to automate browser interactions and extract structured information from websites.
+**Web-Scraper-** is a Python-based web scraping project focused on automating browser interactions and extracting structured information from websites.
 
-The project integrates two browser automation technologies:
+The project brings together two browser automation technologies:
 
-- **Playwright** — for modern browser automation, dynamic web content, and asynchronous interactions.
-- **Selenium** — for WebDriver-based browser automation and browser interaction workflows.
+- **Playwright:** Modern browser automation, dynamic content handling, and asynchronous interactions.
+- **Selenium:** WebDriver-based browser automation and browser interaction workflows.
 
-The architecture is designed around interchangeable scraping engines, allowing users to select their preferred automation technology while maintaining a shared approach to data extraction, processing, and storage.
+The intended architecture supports interchangeable browser automation engines while maintaining a shared approach to content extraction, data processing, and storage.
 
-The goal is to build a modular, extensible, and maintainable scraping toolkit rather than a collection of isolated scraping scripts.
+The objective is to develop a modular, extensible, and maintainable scraping toolkit that can support different website structures and data collection requirements.
 
-## Key Objectives
+## Core Objectives
 
 - Automate browser-based data collection.
-- Support websites that render content dynamically.
-- Provide multiple browser automation engines.
-- Extract and organize structured web data.
+- Support JavaScript-rendered and dynamic web content.
+- Integrate multiple browser automation engines.
+- Extract and process structured information.
 - Separate browser automation from data processing.
-- Support reusable and maintainable scraping workflows.
+- Build reusable and maintainable scraping components.
 
 ## Technology Stack
 
-| Technology     | Purpose                   |
-| -------------- | ------------------------- |
-| Python         | Core application logic    |
-| Playwright     | Browser automation        |
-| Selenium       | WebDriver automation      |
-| BeautifulSoup4 | HTML parsing              |
-| Pandas         | Data processing           |
-| Pytest         | Automated testing         |
-| python-dotenv  | Environment configuration |
+| Technology | Purpose |
+|---|---|
+| Python | Core programming language |
+| Playwright | Modern browser automation |
+| Selenium | WebDriver automation |
+| BeautifulSoup4 | HTML parsing |
+| Pandas | Data processing |
+| Pytest | Automated testing |
+| python-dotenv | Environment configuration |
 
 ## Architecture
 
-The project follows a modular architecture that separates browser automation, extraction, processing, and data storage.
+The proposed architecture separates browser automation, content extraction, data processing, and storage into independent components.
 
 ```text
 Web-Scraper-/
@@ -65,118 +68,120 @@ Web-Scraper-/
 │   └── main.py
 │
 ├── tests/
-│
 ├── output/
-│
 ├── requirements.txt
 ├── .env.example
 ├── .gitignore
 └── README.md
 ```
 
-*This represents the proposed project structure and should be updated to match the actual repository implementation.*
+*Note: This is the proposed architecture. The repository structure will evolve as implementation progresses.*
 
-## How It Works
-
-The intended scraping workflow:
+## Scraping Workflow
 
 ```mermaid
 flowchart TD
-    A[Target Website] --> B[Engine Selection]
-    B --> C[Playwright]
-    B --> D[Selenium]
+    A[Target Website] --> B[Browser Engine Selection]
+    B --> C[Playwright Engine]
+    B --> D[Selenium Engine]
     C --> E[Browser Interaction]
     D --> E
     E --> F[Page Content Retrieval]
-    F --> G[HTML Parsing and Extraction]
+    F --> G[Content Extraction]
     G --> H[Data Processing]
-    H --> I[Structured Output]
+    H --> I[Structured Data Output]
 ```
 
-### Browser Automation Engines
+## Browser Automation Engines
 
-**Playwright**
+### Playwright
 
-Designed for:
+Playwright provides modern browser automation capabilities for websites that rely on JavaScript and dynamic content rendering.
 
-- Dynamic JavaScript-rendered websites.
+Intended use cases:
+
+- Dynamic JavaScript-rendered pages.
 - Asynchronous browser interactions.
-- Modern browser automation.
-- Handling page navigation and browser events.
+- Page navigation and browser events.
+- Automated content retrieval.
+- Browser context and session management.
 
-**Selenium**
+### Selenium
 
-Designed for:
+Selenium provides browser automation through the WebDriver protocol.
 
-- WebDriver-based browser automation.
-- Browser interaction and navigation.
-- Form interactions and element selection.
-- Compatibility with established Selenium workflows.
+Intended use cases:
 
-Both engines are intended to feed into a shared extraction and processing workflow.
+- Browser navigation and interaction.
+- Form handling and element selection.
+- WebDriver-based automation workflows.
+- Cross-browser automation.
+- Automated interaction with web applications.
+
+Both engines are designed to integrate with a shared extraction and data-processing workflow.
 
 ## Getting Started
 
 ### Prerequisites
 
-Ensure the following are installed:
-
 - Python 3.10 or later.
 - Git.
-- pip.
-- A supported browser for browser automation.
+- pip package manager.
+- A supported browser for automation.
 
-### 1. Clone the Repository
+### Installation
+
+**1. Clone the repository**
 
 ```bash
 git clone https://github.com/BrianObonyo/Web-Scraper-.git
 ```
 
-### 2. Navigate to the Project Directory
+**2. Navigate to the project directory**
 
 ```bash
 cd Web-Scraper-
 ```
 
-### 3. Create a Virtual Environment
+**3. Create a virtual environment**
 
 ```bash
 python -m venv .venv
 ```
 
-### 4. Activate the Environment
+**4. Activate the virtual environment**
 
-**Windows PowerShell**
+Windows PowerShell:
 
 ```powershell
 .venv\Scripts\Activate.ps1
 ```
 
-**Linux / macOS**
+Linux / macOS:
 
 ```bash
 source .venv/bin/activate
 ```
 
-### 5. Install Dependencies
+**5. Install project dependencies**
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 6. Install Playwright Browsers
+**6. Install Playwright browsers**
 
 ```bash
 playwright install
 ```
 
-For Selenium, configure a supported browser and compatible WebDriver. Selenium Manager can assist with driver management in supported environments.
+Selenium browser and WebDriver configuration will depend on the selected browser and environment. Selenium Manager can assist with driver management.
 
-## Usage
+## Configuration
 
-The intended interface allows users to select a browser automation engine through configuration.
+The intended design allows users to select their preferred browser automation engine through project configuration.
 
-Example configuration concept:
+Example:
 
 ```python
 SCRAPER_ENGINE = "playwright"
@@ -185,58 +190,53 @@ SCRAPER_ENGINE = "playwright"
 # SCRAPER_ENGINE = "selenium"
 ```
 
-Run the application using its configured entry point:
+The final configuration interface will depend on the implementation.
 
-```bash
-python -m scraper.main
-```
+## Data Processing and Storage
 
-*Usage commands are architectural examples and should be adjusted to the actual implementation.*
+The project is intended to support structured data handling.
 
-## Data Handling
+Potential output formats include:
 
-The project is designed to support structured data extraction and processing.
+| Format | Application |
+|---|---|
+| CSV | Tabular data and spreadsheet analysis |
+| JSON | Structured data and application integrations |
+| SQLite | Persistent local data storage |
 
-Potential output formats:
+## Responsible Web Scraping
 
-| Format | Application                      |
-| ------ | -------------------------------- |
-| CSV    | Tabular data and spreadsheets    |
-| JSON   | Structured data and integrations |
-| SQLite | Persistent local storage         |
-
-## Responsible Scraping
-
-This project is intended for responsible and legitimate web data collection.
+This project is intended for responsible and legitimate data collection.
 
 - Respect website terms of service.
-- Review applicable robots.txt policies.
+- Review applicable `robots.txt` directives.
 - Implement reasonable request intervals.
-- Respect rate limits and server resources.
-- Avoid collecting private or sensitive information.
+- Respect website rate limits.
+- Avoid unnecessary server requests.
+- Do not collect private or sensitive information.
 - Do not bypass authentication or access controls.
-- Handle collected data in accordance with applicable privacy laws.
+- Handle collected information in accordance with applicable privacy requirements.
 
 ## Development Roadmap
 
-- [ ] Implement Playwright scraping engine.
-- [ ] Implement Selenium scraping engine.
+- [ ] Implement Playwright browser automation.
+- [ ] Implement Selenium browser automation.
 - [ ] Develop a shared browser engine interface.
-- [ ] Implement reusable HTML extraction utilities.
-- [ ] Add structured data validation.
+- [ ] Implement reusable content extraction utilities.
+- [ ] Introduce structured data validation.
 - [ ] Implement CSV and JSON export.
-- [ ] Introduce configurable scraping targets.
-- [ ] Add pagination support.
-- [ ] Implement logging and exception handling.
+- [ ] Add configurable scraping targets.
+- [ ] Implement pagination support.
+- [ ] Introduce logging and exception handling.
 - [ ] Add automated tests.
-- [ ] Introduce persistent database storage.
-- [ ] Add documentation and usage examples.
+- [ ] Integrate persistent database storage.
+- [ ] Improve documentation and usage examples.
 
 ## Testing
 
-Automated testing is planned using Pytest.
+Pytest is the planned testing framework for validating scraping components and application behaviour.
 
-Run tests when the test suite is implemented:
+Once the test suite is implemented, tests can be executed using:
 
 ```bash
 pytest
@@ -244,27 +244,17 @@ pytest
 
 ## Contributing
 
-Contributions, improvements, and technical suggestions are welcome.
+Contributions, technical suggestions, and improvements are welcome.
 
 1. Fork the repository.
 2. Create a feature branch.
 3. Implement your changes.
-4. Run the relevant tests.
-5. Submit a pull request with a clear description of your contribution.
-
-## Author
-
-**Brian Obonyo**
-
-Software Developer | Python | Web Development | AI
-
-GitHub: [@BrianObonyo](https://github.com/BrianObonyo)
-
-Project: [Web-Scraper-](https://github.com/BrianObonyo/Web-Scraper-)
+4. Test your implementation.
+5. Submit a pull request with a clear description of the changes.
 
 ## License
 
-To be determined. A license will be added to the repository separately.
+No license has been specified yet. Licensing information will be added when a license is selected.
 
 ---
 
