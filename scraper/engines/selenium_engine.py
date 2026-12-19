@@ -9,6 +9,9 @@ class SeleniumEngine(BaseEngine):
     """Fetch rendered page HTML using Selenium and Chrome."""
 
     def __init__(self, headless: bool = True, timeout: int = 30):
+        if timeout <= 0:
+            raise ValueError("Selenium timeout must be greater than zero.")
+
         options = Options()
         if headless:
             options.add_argument("--headless=new")

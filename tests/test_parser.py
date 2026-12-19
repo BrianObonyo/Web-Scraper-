@@ -6,6 +6,8 @@ import pytest
 from scraper.engines.playwright_engine import PlaywrightEngine
 from scraper.extraction.parser import extract_page_data
 from scraper.processing.cleaner import clean_page_data
+from scraper.config import get_bool, get_positive_int
+from scraper.storage.exporter import export_json
 
 
 def test_extract_page_data():
@@ -100,3 +102,40 @@ def test_playwright_fetches_rendered_html(monkeypatch):
         wait_until="domcontentloaded",
     )
     engine.close()
+
+
+def test_config_rejects_invalid_boolean(monkeypatch):
+    monkeypatch.setenv("TEST_BOOLEAN", "sometimes")
+    with pytest.raises(ValueError, match="TEST_BOOLEAN"):
+        get_bool("TEST_BOOLEAN")
+
+
+def test_config_rejects_invalid_positive_integer(monkeypatch):
+    monkeypatch.setenv("TEST_TIMEOUT", "not-a-number")
+    with pytest.raises(ValueError, match="positive integer"):
+        get_positive_int("TEST_TIMEOUT", 30000)
+
+
+def test_parser_rejects_non_string_html():
+    with pytest.raises(TypeError, match="HTML content"):
+        extract_page_data(None, "https://example.com")
+
+
+def test_cleaner_handles_malformed_links_and_values():
+    result = clean_page_data({
+        "url": 42,
+        "title": None,
+        "description": "  Description ",
+        "text": ["not", "text"],
+        "links": [None, {}, {"href": ""}, {"href": "/valid"}],
+    })
+
+    assert result["url"] == ""
+    assert result["title"] == ""
+    assert result["text"] == ""
+    assert result["links"] == [{"href": "/valid"}]
+
+
+def test_export_json_rejects_invalid_data():
+    with pytest.raises(TypeError, match="dictionary"):
+        export_json(["not", "a", "dictionary"])

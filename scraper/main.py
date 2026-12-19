@@ -1,5 +1,6 @@
 import argparse
 import sys
+from urllib.parse import urlparse
 
 from scraper.config import HEADLESS, PAGE_TIMEOUT, SCRAPER_ENGINE, TARGET_URL
 from scraper.engines.playwright_engine import PlaywrightEngine
@@ -10,11 +11,23 @@ from scraper.storage.exporter import export_csv, export_json
 
 
 def create_engine(name: str):
+    if not name:
+        raise ValueError("Browser engine name cannot be empty.")
     if name == "playwright":
         return PlaywrightEngine(headless=HEADLESS, timeout=PAGE_TIMEOUT)
     if name == "selenium":
-        return SeleniumEngine(headless=HEADLESS, timeout=PAGE_TIMEOUT // 1000)
+        return SeleniumEngine(
+            headless=HEADLESS,
+            timeout=max(1, PAGE_TIMEOUT // 1000),
+        )
     raise ValueError("Unsupported engine. Choose 'playwright' or 'selenium'.")
+
+
+def is_valid_http_url(url: str) -> bool:
+    if not isinstance(url, str):
+        return False
+    parsed = urlparse(url.strip())
+    return parsed.scheme in {"http", "https"} and bool(parsed.netloc)
 
 
 def main():
@@ -29,8 +42,8 @@ def main():
     parser.add_argument("--format", choices=("json", "csv", "both"), default="both")
     args = parser.parse_args()
 
-    if not args.url.startswith(("http://", "https://")):
-        parser.error("URL must start with http:// or https://")
+    if not is_valid_http_url(args.url):
+        parser.error("URL must be a valid http:// or https:// address.")
 
     try:
         with create_engine(args.engine) as engine:

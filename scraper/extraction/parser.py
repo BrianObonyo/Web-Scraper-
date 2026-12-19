@@ -3,11 +3,21 @@ from bs4 import BeautifulSoup
 
 def extract_page_data(html: str, url: str) -> dict:
     """Extract basic page metadata and visible text from HTML."""
+    if not isinstance(html, str):
+        raise TypeError("HTML content must be a string.")
+    if not isinstance(url, str):
+        raise TypeError("Page URL must be a string.")
+
     soup = BeautifulSoup(html, "html.parser")
 
     title = soup.title.get_text(" ", strip=True) if soup.title else ""
     description_tag = soup.find("meta", attrs={"name": "description"})
-    description = description_tag.get("content", "").strip() if description_tag else ""
+    description_value = description_tag.get("content", "") if description_tag else ""
+    description = (
+        description_value.strip()
+        if isinstance(description_value, str)
+        else ""
+    )
 
     for element in soup(["script", "style", "noscript"]):
         element.decompose()
